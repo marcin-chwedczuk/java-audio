@@ -1,0 +1,103 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+// Keep in sync with RangeColors.java
+$male: #4a8fd6;
+$androgynous: #9a6fcf;
+$female: #de6f8e;
+
+.voice-pitch {
+    .settings {
+        -fx-padding: 10px 12px 6px 12px;
+        -fx-hgap: 8px;
+        -fx-vgap: 6px;
+        -fx-alignment: center-left;
+    }
+
+    .start-button {
+        -fx-pref-width: 80px;
+    }
+
+    .level {
+        -fx-pref-height: 10px;
+    }
+
+    .content {
+        -fx-padding: 6px 12px 6px 12px;
+        -fx-spacing: 6px;
+    }
+
+    .meter-row {
+        -fx-spacing: 18px;
+        -fx-alignment: center-left;
+    }
+
+    .readout {
+        -fx-alignment: center;
+        -fx-min-width: 130px;
+        -fx-spacing: 2px;
+
+        .pitch {
+            -fx-font-size: 2.6em;
+            -fx-font-weight: bold;
+        }
+
+        .note {
+            -fx-font-size: 1.3em;
+            -fx-text-fill: derive(-fx-text-base-color, 35%);
+        }
+
+        .range {
+            -fx-font-size: 1.2em;
+            -fx-font-weight: bold;
+        }
+
+        .male { -fx-text-fill: derive($male, -25%); }
+        .androgynous { -fx-text-fill: derive($androgynous, -25%); }
+        .female { -fx-text-fill: derive($female, -25%); }
+    }
+
+    .session {
+        -fx-spacing: 6px;
+        -fx-padding: 0 0 0 6px;
+    }
+
+    .title {
+        -fx-font-weight: bold;
+    }
+
+    .stats {
+        -fx-hgap: 10px;
+        -fx-vgap: 4px;
+
+        .value {
+            -fx-font-weight: bold;
+        }
+
+        .share {
+            -fx-pref-width: 110px;
+        }
+
+        // Modena colors the bar from -fx-accent.
+        .male { -fx-accent: $male; }
+        .androgynous { -fx-accent: $androgynous; }
+        .female { -fx-accent: $female; }
+    }
+
+    .status {
+        -fx-padding: 0 12px 8px 12px;
+        -fx-spacing: 4px;
+    }
+
+    .hint {
+        -fx-text-fill: #9a5b00;
+    }
+
+    .error {
+        -fx-text-fill: #c0261b;
+    }
+
+    .caveat {
+        -fx-font-size: 0.9em;
+        -fx-text-fill: derive(-fx-text-base-color, 45%);
+    }
+}

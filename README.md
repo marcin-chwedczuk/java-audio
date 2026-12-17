@@ -30,6 +30,12 @@
   level and time; strongest frequency shown live. Recording starts only after clicking Start
   (macOS asks for microphone permission the first time).
 
+* **Voice Pitch** - meter of your speaking pitch with male / androgynous / female ranges (fixed:
+  below 145 Hz, 145-175 Hz, above 175 Hz), pitch in Hz and as a note, a 10-second pitch trace and
+  session statistics (median, typical range, time per range). Uses the YIN algorithm, which finds the
+  pitch we hear even when the fundamental is weak or missing; unvoiced sounds and short pauses do not
+  move the needle.
+
 ### Application structure
 The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
 opens the tool in a new, independent window; the same tool can be opened many times.

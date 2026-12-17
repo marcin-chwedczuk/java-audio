@@ -22,6 +22,7 @@
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.audio=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.hearing=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.spectrum=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.pitch=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>
 

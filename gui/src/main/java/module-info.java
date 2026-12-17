@@ -13,6 +13,7 @@ module pl.marcinchwedczuk.javaaudio.gui {
     exports pl.marcinchwedczuk.javaaudio.gui.tools.tonegen;
     exports pl.marcinchwedczuk.javaaudio.gui.tools.hearing;
     exports pl.marcinchwedczuk.javaaudio.gui.tools.spectrum;
+    exports pl.marcinchwedczuk.javaaudio.gui.tools.pitch;
 
     // Allow FXMLLoader to instantiate views and inject @FXML private fields.
     opens pl.marcinchwedczuk.javaaudio.gui.launcher to javafx.fxml;
@@ -20,4 +21,5 @@ module pl.marcinchwedczuk.javaaudio.gui {
     opens pl.marcinchwedczuk.javaaudio.gui.tools.tonegen to javafx.fxml;
     opens pl.marcinchwedczuk.javaaudio.gui.tools.hearing to javafx.fxml;
     opens pl.marcinchwedczuk.javaaudio.gui.tools.spectrum to javafx.fxml;
+    opens pl.marcinchwedczuk.javaaudio.gui.tools.pitch to javafx.fxml;
 }
