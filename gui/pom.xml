@@ -18,6 +18,8 @@
         <extra-jvm-options-when-running-tests>
             --add-opens javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
             --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED
+            <!-- Needed by Monocle (headless tests) for mouse drag. -->
+            --add-exports javafx.graphics/com.sun.glass.ui.delegate=ALL-UNNAMED
             --enable-native-access=javafx.graphics
 
             <!-- Needed to make module code accessible outside module e.g. in unit tests. -->
@@ -25,6 +27,8 @@
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.launcher=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.toolwindow=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.example=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.tonegen=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.components=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>
 

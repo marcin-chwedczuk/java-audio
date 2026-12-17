@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import pl.marcinchwedczuk.javaaudio.gui.components.DeviceSelector?>
+<?import pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.WaveEditor?>
+
+<!-- Controller is created via a controller factory in ToneGeneratorView.load(). -->
+<BorderPane styleClass="tone-generator" stylesheets="@ToneGeneratorView.css"
+            xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/"
+            fx:controller="pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.ToneGeneratorView">
+    <top>
+        <HBox styleClass="wave-toolbar">
+            <Label text="Wave:"/>
+            <ComboBox fx:id="presetCombo"/>
+            <Label text="Interpolation:"/>
+            <ComboBox fx:id="interpolationCombo"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="editor-area">
+            <WaveEditor fx:id="waveEditor" VBox.vgrow="ALWAYS"/>
+            <Label styleClass="hint"
+                   text="Drag a point to move it  ·  Double-click to add a point  ·  Double-click or right-click a point to remove it"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <GridPane styleClass="controls">
+            <columnConstraints>
+                <ColumnConstraints minWidth="80"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="80"/>
+                <ColumnConstraints/>
+            </columnConstraints>
+
+            <Label text="Frequency:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Slider fx:id="frequencySlider" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="frequencyField" prefColumnCount="7" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label text="Hz" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Volume:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Slider fx:id="volumeSlider" min="0" max="100" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label fx:id="volumeLabel" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Output:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DeviceSelector fx:id="outputSelector" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                            GridPane.columnSpan="3"/>
+
+            <HBox styleClass="play-row" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="4">
+                <Button fx:id="playButton" styleClass="play-button" prefWidth="90"/>
+                <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+            </HBox>
+        </GridPane>
+    </bottom>
+</BorderPane>

@@ -81,7 +81,7 @@ class LauncherViewModelTest {
         try {
             return new ToolDescriptor(id, "Tool " + id, "Description of " + id,
                     URI.create("file:/" + id + ".png").toURL(),
-                    () -> { throw new UnsupportedOperationException(); });
+                    context -> { throw new UnsupportedOperationException(); });
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
         }

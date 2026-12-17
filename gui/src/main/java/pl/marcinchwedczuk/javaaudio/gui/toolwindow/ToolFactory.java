@@ -6,5 +6,5 @@ package pl.marcinchwedczuk.javaaudio.gui.toolwindow;
  */
 @FunctionalInterface
 public interface ToolFactory {
-    ToolInstance create();
+    ToolInstance create(ToolContext context);
 }

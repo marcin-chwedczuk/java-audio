@@ -1,5 +1,6 @@
 package pl.marcinchwedczuk.javaaudio.gui.tools.example;
 
+import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolContext;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolDescriptor;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolInstance;
 
@@ -17,7 +18,7 @@ public final class ExampleTool {
             ExampleTool.class.getResource("ExampleTool.png"),
             ExampleTool::create);
 
-    private static ToolInstance create() {
+    private static ToolInstance create(ToolContext context) {
         var viewModel = new ExampleToolViewModel();
         return new ToolInstance(ExampleToolView.load(viewModel), viewModel);
     }

@@ -13,6 +13,11 @@
 * TestFX used for integration testing
 * Example GitHub action that builds the project and runs integration tests in headless mode
 
+### Tools
+* **Tone Generator** - draw a single wave cycle (or start from a sine/square/triangle/sawtooth preset),
+  choose interpolation (Step, Linear, Smooth = monotone cubic that never overshoots the points),
+  and play it at 20 Hz - 20 kHz on any output device. Several generators can run at once.
+
 ### Application structure
 The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
 opens the tool in a new, independent window; the same tool can be opened many times.

@@ -6,6 +6,7 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Opens each tool in its own, independent window and keeps track of them.
@@ -15,11 +16,16 @@ import java.util.List;
  * its ViewModel is closed too, releasing any resources it holds.
  */
 public class ToolWindowManager {
+    private final ToolContext context;
     private final InstanceNumbers instanceNumbers = new InstanceNumbers();
     private final List<Stage> openWindows = new ArrayList<>();
 
+    public ToolWindowManager(ToolContext context) {
+        this.context = Objects.requireNonNull(context);
+    }
+
     public Stage open(ToolDescriptor tool) {
-        ToolInstance instance = tool.factory().create();
+        ToolInstance instance = tool.factory().create(context);
         int number = instanceNumbers.acquire(tool.id());
 
         Stage stage = new Stage();

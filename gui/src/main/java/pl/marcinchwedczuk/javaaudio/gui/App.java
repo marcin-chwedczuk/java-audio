@@ -2,11 +2,15 @@ package pl.marcinchwedczuk.javaaudio.gui;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import pl.marcinchwedczuk.javaaudio.domain.audio.JavaSoundAudioDevices;
 import pl.marcinchwedczuk.javaaudio.gui.launcher.LauncherView;
 import pl.marcinchwedczuk.javaaudio.gui.launcher.LauncherViewModel;
+import pl.marcinchwedczuk.javaaudio.gui.mvvm.FxUiDispatcher;
+import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolContext;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolRegistry;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolWindowManager;
 import pl.marcinchwedczuk.javaaudio.gui.tools.example.ExampleTool;
+import pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.ToneGeneratorTool;
 
 import java.util.List;
 
@@ -14,11 +18,13 @@ import java.util.List;
  * JavaFX App and composition root: creates services and wires them together.
  */
 public class App extends Application {
-    private final ToolWindowManager windowManager = new ToolWindowManager();
+    private final ToolWindowManager windowManager = new ToolWindowManager(
+            new ToolContext(new JavaSoundAudioDevices(), new FxUiDispatcher()));
 
     @Override
     public void start(Stage stage) {
         var registry = new ToolRegistry(List.of(
+                ToneGeneratorTool.DESCRIPTOR,
                 ExampleTool.DESCRIPTOR
         ));
 

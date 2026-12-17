@@ -1,0 +1,40 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+.tone-generator {
+    .wave-toolbar {
+        -fx-alignment: center-left;
+        -fx-spacing: 8px;
+        -fx-padding: 8px 12px;
+    }
+
+    .editor-area {
+        -fx-padding: 0 12px;
+        -fx-spacing: 4px;
+    }
+
+    .wave-editor {
+        -fx-border-color: derive(-fx-base, -20%);
+    }
+
+    .hint {
+        -fx-font-size: 0.9em;
+        -fx-text-fill: derive(-fx-text-base-color, 45%);
+    }
+
+    .controls {
+        -fx-padding: 12px;
+        -fx-hgap: 8px;
+        -fx-vgap: 8px;
+        -fx-alignment: center-left;
+    }
+
+    .play-row {
+        -fx-alignment: center-left;
+        -fx-spacing: 12px;
+        -fx-padding: 4px 0 0 0;
+    }
+
+    .error {
+        -fx-text-fill: #c0261b;
+    }
+}

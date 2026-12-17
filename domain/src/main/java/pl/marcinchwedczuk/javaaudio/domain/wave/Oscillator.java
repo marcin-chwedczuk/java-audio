@@ -1,5 +1,7 @@
 package pl.marcinchwedczuk.javaaudio.domain.wave;
 
+import pl.marcinchwedczuk.javaaudio.domain.audio.AudioSource;
+
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -18,7 +20,7 @@ import java.util.concurrent.atomic.AtomicReference;
  *     linearly over {@link #GAIN_RAMP_SECONDS}.</li>
  * </ul>
  */
-public final class Oscillator {
+public final class Oscillator implements AudioSource {
     public static final double GAIN_RAMP_SECONDS = 0.005;
 
     private final double sampleRate;
@@ -81,11 +83,13 @@ public final class Oscillator {
      * and stays there. Used to stop playback only after the fade-out.
      * Call only from the audio thread (the one calling {@link #render}).
      */
+    @Override
     public boolean isSilent() {
         return gain == 0.0 && targetGain == 0.0;
     }
 
     /** Fills {@code buffer[offset .. offset + length)} with mono samples in {@code [-1, 1]}. */
+    @Override
     public void render(float[] buffer, int offset, int length) {
         Objects.checkFromIndexSize(offset, length, buffer.length);
 
