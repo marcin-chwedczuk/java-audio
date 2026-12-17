@@ -31,6 +31,7 @@
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.hearing=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.spectrum=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.pitch=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.scope=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.components=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>

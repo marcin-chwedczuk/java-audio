@@ -14,6 +14,7 @@ import pl.marcinchwedczuk.javaaudio.gui.tools.example.ExampleTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.hearing.HearingTesterTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.spectrum.SpectrumAnalyzerTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.pitch.VoicePitchTool;
+import pl.marcinchwedczuk.javaaudio.gui.tools.scope.OscilloscopeTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.ToneGeneratorTool;
 
 import java.util.List;
@@ -31,6 +32,7 @@ public class App extends Application {
                 ToneGeneratorTool.DESCRIPTOR,
                 HearingTesterTool.DESCRIPTOR,
                 SpectrumAnalyzerTool.DESCRIPTOR,
+                OscilloscopeTool.DESCRIPTOR,
                 VoicePitchTool.DESCRIPTOR,
                 ExampleTool.DESCRIPTOR
         ));

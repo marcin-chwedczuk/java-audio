@@ -1,0 +1,60 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+.oscilloscope {
+    .settings {
+        -fx-padding: 10px 12px 6px 12px;
+        -fx-hgap: 8px;
+        -fx-alignment: center-left;
+    }
+
+    .main {
+        -fx-padding: 4px 6px 6px 12px;
+        -fx-spacing: 6px;
+    }
+
+    .controls {
+        -fx-padding: 4px 12px 6px 6px;
+        -fx-spacing: 6px;
+        -fx-pref-width: 230px;
+        -fx-min-width: 230px;
+    }
+
+    .buttons {
+        -fx-spacing: 6px;
+    }
+
+    .run-button {
+        -fx-font-weight: bold;
+    }
+
+    .section {
+        -fx-font-weight: bold;
+        -fx-padding: 8px 0 0 0;
+    }
+
+    .group {
+        -fx-hgap: 6px;
+        -fx-vgap: 6px;
+    }
+
+    .ch1 .box { -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, #f2c94c; }
+    .ch2 .box { -fx-background-color: -fx-shadow-highlight-color, -fx-outer-border, -fx-inner-border, #56ccf2; }
+
+    .tip, .info {
+        -fx-font-size: 0.9em;
+        -fx-text-fill: derive(-fx-text-base-color, 45%);
+    }
+
+    .status {
+        -fx-padding: 0 12px 8px 12px;
+        -fx-spacing: 4px;
+    }
+
+    .hint {
+        -fx-text-fill: #9a5b00;
+    }
+
+    .error {
+        -fx-text-fill: #c0261b;
+    }
+}

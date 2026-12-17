@@ -36,6 +36,11 @@
   pitch we hear even when the fundamental is weak or missing; unvoiced sounds and short pauses do not
   move the needle.
 
+* **Oscilloscope** - waveform of the left / right input (CH1 / CH2) with a stable edge trigger
+  (sub-sample accurate), Auto / Normal mode and Single capture (e.g. the start of a beep), time/div
+  and amplitude/div, Auto set, trigger level dragged on the screen, and automatic measurements:
+  frequency, period, peak-to-peak, RMS, DC and duty cycle (handy for Arduino PWM / square waves).
+
 ### Application structure
 The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
 opens the tool in a new, independent window; the same tool can be opened many times.
