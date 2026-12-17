@@ -3,5 +3,6 @@ module pl.marcinchwedczuk.javaaudio.domain {
     requires java.desktop;
 
     exports pl.marcinchwedczuk.javaaudio.domain.audio;
+    exports pl.marcinchwedczuk.javaaudio.domain.hearing;
     exports pl.marcinchwedczuk.javaaudio.domain.wave;
 }

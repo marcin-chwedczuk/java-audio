@@ -18,6 +18,12 @@
   choose interpolation (Step, Linear, Smooth = monotone cubic that never overshoots the points),
   and play it at 20 Hz - 20 kHz on any output device. Several generators can run at once.
 
+* **Hearing Tester** - pure-tone audiogram (quick: 6 frequencies, full: 250 Hz - 16 kHz) for each ear,
+  using the clinical "down 10 dB / up 5 dB" method with silent catch trials, and a frequency-range test
+  that finds your highest audible frequency (up to 22 kHz). Results are in dBFS: relative to your
+  headphones and volume setting, not a medical test. For tones above 20 kHz, set the output device to
+  96 kHz in Audio MIDI Setup.
+
 ### Application structure
 The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
 opens the tool in a new, independent window; the same tool can be opened many times.

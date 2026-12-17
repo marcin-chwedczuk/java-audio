@@ -6,10 +6,12 @@ import pl.marcinchwedczuk.javaaudio.domain.audio.JavaSoundAudioDevices;
 import pl.marcinchwedczuk.javaaudio.gui.launcher.LauncherView;
 import pl.marcinchwedczuk.javaaudio.gui.launcher.LauncherViewModel;
 import pl.marcinchwedczuk.javaaudio.gui.mvvm.FxUiDispatcher;
+import pl.marcinchwedczuk.javaaudio.gui.mvvm.FxUiTicker;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolContext;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolRegistry;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolWindowManager;
 import pl.marcinchwedczuk.javaaudio.gui.tools.example.ExampleTool;
+import pl.marcinchwedczuk.javaaudio.gui.tools.hearing.HearingTesterTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.ToneGeneratorTool;
 
 import java.util.List;
@@ -19,12 +21,13 @@ import java.util.List;
  */
 public class App extends Application {
     private final ToolWindowManager windowManager = new ToolWindowManager(
-            new ToolContext(new JavaSoundAudioDevices(), new FxUiDispatcher()));
+            new ToolContext(new JavaSoundAudioDevices(), new FxUiDispatcher(), new FxUiTicker(), System::nanoTime));
 
     @Override
     public void start(Stage stage) {
         var registry = new ToolRegistry(List.of(
                 ToneGeneratorTool.DESCRIPTOR,
+                HearingTesterTool.DESCRIPTOR,
                 ExampleTool.DESCRIPTOR
         ));
 

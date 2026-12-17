@@ -28,6 +28,7 @@
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.toolwindow=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.example=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.tonegen=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.tools.hearing=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.gui/pl.marcinchwedczuk.javaaudio.gui.components=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>

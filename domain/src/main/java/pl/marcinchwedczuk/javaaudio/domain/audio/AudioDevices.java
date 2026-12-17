@@ -8,8 +8,8 @@ import java.util.function.Consumer;
  * An interface so that ViewModels can be tested with a fake implementation.
  */
 public interface AudioDevices {
-    /** Sample rate used for all streams (mono, 16-bit). */
-    float SAMPLE_RATE = 48_000f;
+    /** Sample rate of the default (mono, 16-bit) stream format. */
+    float SAMPLE_RATE = StreamFormat.MONO_48K_16.sampleRate();
 
     /**
      * Output devices, starting with {@link AudioDevice#SYSTEM_DEFAULT}.
@@ -20,10 +20,19 @@ public interface AudioDevices {
     /**
      * Starts playing {@code source} on {@code device} using its own audio thread.
      *
+     * @param formats acceptable formats, best first; the first one the device
+     *                supports is used (see {@link AudioStream#format()})
      * @param onError called from the audio thread if playback fails later on;
      *                the stream is already closed by then
-     * @throws AudioDeviceException if the device cannot be opened
+     * @throws AudioDeviceException if the device cannot be opened with any of the formats
      */
-    AudioStream openOutput(AudioDevice device, AudioSource source, Consumer<Exception> onError)
+    AudioStream openOutput(AudioDevice device, List<StreamFormat> formats,
+                           AudioSource source, Consumer<Exception> onError)
             throws AudioDeviceException;
+
+    /** Opens a mono, 16-bit, 48 kHz stream. */
+    default AudioStream openOutput(AudioDevice device, AudioSource source, Consumer<Exception> onError)
+            throws AudioDeviceException {
+        return openOutput(device, List.of(StreamFormat.MONO_48K_16), source, onError);
+    }
 }

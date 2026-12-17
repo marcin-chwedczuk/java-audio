@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import pl.marcinchwedczuk.javaaudio.gui.components.DeviceSelector?>
+
+<!-- Controller is created via a controller factory in HearingTesterView.load(). -->
+<BorderPane fx:id="root" styleClass="hearing-tester" stylesheets="@HearingTesterView.css"
+            prefWidth="720" prefHeight="600"
+            xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/"
+            fx:controller="pl.marcinchwedczuk.javaaudio.gui.tools.hearing.HearingTesterView">
+    <top>
+        <GridPane fx:id="settings" styleClass="settings">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="70"/>
+            </columnConstraints>
+
+            <Label text="Test:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="testTypeCombo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Output:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DeviceSelector fx:id="outputSelector" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                            GridPane.columnSpan="2"/>
+
+            <Label fx:id="rangeLevelTitle" text="Sweep level:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Slider fx:id="rangeLevelSlider" majorTickUnit="10" minorTickCount="1" snapToTicks="true"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label fx:id="rangeLevelLabel" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        </GridPane>
+    </top>
+
+    <center>
+        <StackPane styleClass="stage-area">
+            <!-- Setup -->
+            <VBox fx:id="setupPane" styleClass="setup-pane">
+                <Label fx:id="setupInstruction" styleClass="instruction" wrapText="true"/>
+                <HBox styleClass="buttons">
+                    <Button fx:id="referenceButton" prefWidth="190"/>
+                    <Button fx:id="startButton" text="Start test" defaultButton="true" prefWidth="120"/>
+                </HBox>
+                <Label fx:id="formatLabel" styleClass="format"/>
+                <Label styleClass="disclaimer" wrapText="true"
+                       text="Results are relative levels in dBFS for your headphones at your volume setting. This is not a medical hearing test."/>
+            </VBox>
+
+            <!-- Running -->
+            <VBox fx:id="runningPane" styleClass="running-pane">
+                <Label fx:id="runningInstruction" styleClass="instruction" wrapText="true"/>
+                <Button fx:id="respondButton" styleClass="respond-button" focusTraversable="false"/>
+                <ProgressBar fx:id="progressBar" maxWidth="Infinity"/>
+                <Button fx:id="abortButton" text="Abort test" focusTraversable="false"/>
+            </VBox>
+
+            <!-- Results -->
+            <VBox fx:id="resultsPane" styleClass="results-pane">
+                <LineChart fx:id="audiogramChart" styleClass="audiogram" animated="false"
+                           createSymbols="true" minHeight="330" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <NumberAxis fx:id="frequencyAxis" label="Frequency (Hz)" autoRanging="false"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="levelAxis" label="Threshold (dBFS), higher = better" autoRanging="false"/>
+                    </yAxis>
+                </LineChart>
+                <GridPane fx:id="resultsTable" styleClass="results-table"/>
+                <Label fx:id="warningsLabel" styleClass="warnings" wrapText="true"/>
+                <Button fx:id="newTestButton" text="New test"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,116 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+$right-ear: #d32f2f;
+$left-ear: #1565c0;
+
+.hearing-tester {
+    .settings {
+        -fx-padding: 12px;
+        -fx-hgap: 8px;
+        -fx-vgap: 8px;
+        -fx-alignment: center-left;
+    }
+
+    .stage-area {
+        -fx-padding: 0 12px 12px 12px;
+        -fx-border-color: derive(-fx-base, -15%) transparent transparent transparent;
+    }
+
+    .setup-pane, .running-pane, .results-pane {
+        -fx-spacing: 14px;
+        -fx-padding: 14px 0 0 0;
+    }
+
+    .running-pane {
+        -fx-alignment: center;
+    }
+
+    .instruction {
+        -fx-font-size: 1.1em;
+    }
+
+    .buttons {
+        -fx-spacing: 10px;
+    }
+
+    .format, .disclaimer {
+        -fx-text-fill: derive(-fx-text-base-color, 45%);
+        -fx-font-size: 0.9em;
+    }
+
+    .respond-button {
+        -fx-font-size: 2em;
+        -fx-pref-width: 320px;
+        -fx-pref-height: 140px;
+    }
+
+    // Feedback for a recorded press: Modena derives all button colours
+    // (including a readable text colour) from -fx-base.
+    .respond-button:flash {
+        -fx-base: -fx-accent;
+    }
+
+    .results-table {
+        -fx-hgap: 14px;
+        -fx-vgap: 3px;
+
+        .header {
+            -fx-font-weight: bold;
+        }
+
+        .note {
+            -fx-font-size: 0.9em;
+            -fx-text-fill: derive(-fx-text-base-color, 45%);
+            -fx-padding: 4px 0 0 0;
+        }
+    }
+
+    .warnings {
+        -fx-text-fill: #9a5b00;
+    }
+
+    .error {
+        -fx-text-fill: #c0261b;
+        -fx-padding: 0 12px 8px 12px;
+    }
+
+    // Audiogram: right ear = red O, left ear = blue X (clinical convention).
+    .audiogram {
+        .chart-series-line.default-color0 {
+            -fx-stroke: $right-ear;
+            -fx-stroke-width: 2px;
+        }
+
+        .chart-line-symbol.default-color0 {
+            -fx-background-color: $right-ear, white;
+            -fx-background-insets: 0, 2.5;
+            -fx-background-radius: 7px;
+            -fx-padding: 7px;
+        }
+
+        .chart-series-line.default-color1 {
+            -fx-stroke: $left-ear;
+            -fx-stroke-width: 2px;
+            -fx-stroke-dash-array: 6 4;
+        }
+
+        .chart-line-symbol.default-color1 {
+            -fx-background-color: $left-ear;
+            -fx-shape: "M2,0 L5,3 L8,0 L10,2 L7,5 L10,8 L8,10 L5,7 L2,10 L0,8 L3,5 L0,2 Z";
+            -fx-background-insets: 0;
+            -fx-background-radius: 0;
+            -fx-padding: 7px;
+        }
+
+        .chart-legend-item-symbol.default-color0 {
+            -fx-background-color: $right-ear, white;
+            -fx-background-insets: 0, 2.5;
+            -fx-background-radius: 7px;
+        }
+
+        .chart-legend-item-symbol.default-color1 {
+            -fx-background-color: $left-ear;
+            -fx-shape: "M2,0 L5,3 L8,0 L10,2 L7,5 L10,8 L8,10 L5,7 L2,10 L0,8 L3,5 L0,2 Z";
+        }
+    }
+}
