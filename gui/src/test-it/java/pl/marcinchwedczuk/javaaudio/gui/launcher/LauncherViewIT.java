@@ -35,7 +35,7 @@ public class LauncherViewIT {
                 .isEqualTo("Example Tool");
 
         assertThat(robot.lookup(".status-bar .label").queryLabeled().getText())
-                .isEqualTo("3 tool(s)");
+                .isEqualTo("4 tool(s)");
     }
 
     @Test

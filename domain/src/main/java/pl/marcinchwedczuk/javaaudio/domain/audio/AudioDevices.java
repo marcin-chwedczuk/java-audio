@@ -30,6 +30,27 @@ public interface AudioDevices {
                            AudioSource source, Consumer<Exception> onError)
             throws AudioDeviceException;
 
+    /**
+     * Input devices (microphones, line inputs), starting with {@link AudioDevice#SYSTEM_DEFAULT}.
+     * Rescans the devices on every call.
+     */
+    List<AudioDevice> inputDevices();
+
+    /**
+     * Starts recording from {@code device} into {@code sink} on its own audio thread.
+     * {@link AudioStream#close()} stops recording.
+     * <p>
+     * Note: on macOS the first recording triggers the microphone permission prompt;
+     * if permission is denied, the stream delivers silence.
+     *
+     * @param formats acceptable formats, best first
+     * @param onError called from the audio thread if recording fails later on
+     * @throws AudioDeviceException if the device cannot be opened with any of the formats
+     */
+    AudioStream openInput(AudioDevice device, List<StreamFormat> formats,
+                          AudioSink sink, Consumer<Exception> onError)
+            throws AudioDeviceException;
+
     /** Opens a mono, 16-bit, 48 kHz stream. */
     default AudioStream openOutput(AudioDevice device, AudioSource source, Consumer<Exception> onError)
             throws AudioDeviceException {

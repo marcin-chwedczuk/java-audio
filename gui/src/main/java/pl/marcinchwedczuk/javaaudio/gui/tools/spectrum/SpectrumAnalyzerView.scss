@@ -1,0 +1,67 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+.spectrum-analyzer {
+    .settings {
+        -fx-padding: 10px 12px 6px 12px;
+        -fx-spacing: 8px;
+    }
+
+    .device-row {
+        -fx-hgap: 8px;
+        -fx-alignment: center-left;
+    }
+
+    .start-button {
+        -fx-pref-width: 80px;
+    }
+
+    .options {
+        -fx-hgap: 18px;
+        -fx-vgap: 6px;
+    }
+
+    .option {
+        -fx-spacing: 6px;
+        -fx-alignment: center-left;
+    }
+
+    .value {
+        -fx-min-width: 70px;
+    }
+
+    .spectrogram {
+        -fx-padding: 4px 8px;
+
+        .readout {
+            -fx-background-color: rgba(0, 0, 0, 0.65);
+            -fx-background-radius: 3px;
+            -fx-text-fill: white;
+            -fx-padding: 3px 6px;
+        }
+    }
+
+    .status {
+        -fx-padding: 0 12px 8px 12px;
+        -fx-spacing: 4px;
+    }
+
+    .status-row {
+        -fx-spacing: 12px;
+    }
+
+    .peak {
+        -fx-font-weight: bold;
+    }
+
+    .info {
+        -fx-text-fill: derive(-fx-text-base-color, 45%);
+    }
+
+    .hint {
+        -fx-text-fill: #9a5b00;
+    }
+
+    .error {
+        -fx-text-fill: #c0261b;
+    }
+}

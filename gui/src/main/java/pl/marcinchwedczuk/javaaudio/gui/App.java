@@ -12,6 +12,7 @@ import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolRegistry;
 import pl.marcinchwedczuk.javaaudio.gui.toolwindow.ToolWindowManager;
 import pl.marcinchwedczuk.javaaudio.gui.tools.example.ExampleTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.hearing.HearingTesterTool;
+import pl.marcinchwedczuk.javaaudio.gui.tools.spectrum.SpectrumAnalyzerTool;
 import pl.marcinchwedczuk.javaaudio.gui.tools.tonegen.ToneGeneratorTool;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class App extends Application {
         var registry = new ToolRegistry(List.of(
                 ToneGeneratorTool.DESCRIPTOR,
                 HearingTesterTool.DESCRIPTOR,
+                SpectrumAnalyzerTool.DESCRIPTOR,
                 ExampleTool.DESCRIPTOR
         ));
 

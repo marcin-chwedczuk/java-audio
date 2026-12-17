@@ -6,6 +6,7 @@ import javax.sound.sampled.DataLine;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.Mixer;
 import javax.sound.sampled.SourceDataLine;
+import javax.sound.sampled.TargetDataLine;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,6 +15,7 @@ import java.util.function.Consumer;
 /**
  * {@link AudioDevices} implemented with Java Sound ({@code javax.sound.sampled}).
  * Streams are signed little-endian PCM, 16 or 24 bit, mono or stereo.
+ * Output and input (recording) are supported.
  */
 public class JavaSoundAudioDevices implements AudioDevices {
     /** Frames rendered per write. */
@@ -27,10 +29,19 @@ public class JavaSoundAudioDevices implements AudioDevices {
 
     @Override
     public List<AudioDevice> outputDevices() {
+        return devicesSupporting(SourceDataLine.class);
+    }
+
+    @Override
+    public List<AudioDevice> inputDevices() {
+        return devicesSupporting(TargetDataLine.class);
+    }
+
+    private static List<AudioDevice> devicesSupporting(Class<? extends DataLine> lineClass) {
         var devices = new ArrayList<AudioDevice>();
         devices.add(AudioDevice.SYSTEM_DEFAULT);
 
-        var lineInfo = new DataLine.Info(SourceDataLine.class, toJavaFormat(StreamFormat.MONO_48K_16));
+        var lineInfo = new DataLine.Info(lineClass, toJavaFormat(StreamFormat.MONO_48K_16));
         for (Mixer.Info info : AudioSystem.getMixerInfo()) {
             try {
                 if (AudioSystem.getMixer(info).isLineSupported(lineInfo)) {
@@ -73,6 +84,43 @@ public class JavaSoundAudioDevices implements AudioDevices {
                 return stream;
             } catch (LineUnavailableException | IllegalArgumentException | SecurityException e) {
                 lastError = e;  // try the next format
+            }
+        }
+
+        throw new AudioDeviceException(
+                "Cannot open \"" + device.name() + "\": " + lastError.getMessage(), lastError);
+    }
+
+    @Override
+    public AudioStream openInput(AudioDevice device, List<StreamFormat> formats,
+                                 AudioSink sink, Consumer<Exception> onError)
+            throws AudioDeviceException {
+        Objects.requireNonNull(device);
+        Objects.requireNonNull(sink);
+        Objects.requireNonNull(onError);
+        if (formats.isEmpty()) throw new IllegalArgumentException("no formats");
+
+        Exception lastError = null;
+        for (StreamFormat format : formats) {
+            AudioFormat javaFormat = toJavaFormat(format);
+            try {
+                TargetDataLine line = device.equals(AudioDevice.SYSTEM_DEFAULT)
+                        ? AudioSystem.getTargetDataLine(javaFormat)
+                        : AudioSystem.getTargetDataLine(javaFormat, findMixer(device));
+                int bufferFrames = (int) (format.sampleRate() * LINE_BUFFER_SECONDS * 4);
+                line.open(javaFormat, bufferFrames * javaFormat.getFrameSize());
+                line.start();
+
+                sink.prepare(format);
+                var stream = new JavaSoundInputStream(line, format, sink, onError);
+                Thread.ofPlatform()
+                        .name("audio-in-" + device.name())
+                        .daemon(true)
+                        .priority(Thread.MAX_PRIORITY)
+                        .start(stream::run);
+                return stream;
+            } catch (LineUnavailableException | IllegalArgumentException | SecurityException e) {
+                lastError = e;
             }
         }
 
@@ -146,6 +194,52 @@ public class JavaSoundAudioDevices implements AudioDevices {
                     line.write(bytes, 0, bytes.length);  // blocks while the buffer is full
                 }
                 line.drain();
+            } catch (Exception e) {
+                onError.accept(e);
+            } finally {
+                line.stop();
+                line.close();
+            }
+        }
+    }
+
+    private static final class JavaSoundInputStream implements AudioStream {
+        private final TargetDataLine line;
+        private final StreamFormat format;
+        private final AudioSink sink;
+        private final Consumer<Exception> onError;
+
+        private volatile boolean closeRequested = false;
+
+        JavaSoundInputStream(TargetDataLine line, StreamFormat format, AudioSink sink, Consumer<Exception> onError) {
+            this.line = line;
+            this.format = format;
+            this.sink = sink;
+            this.onError = onError;
+        }
+
+        @Override
+        public StreamFormat format() {
+            return format;
+        }
+
+        @Override
+        public void close() {
+            closeRequested = true;
+        }
+
+        void run() {
+            int bytesPerSample = format.bitsPerSample() / 8;
+            byte[] bytes = new byte[CHUNK_FRAMES * format.channels() * bytesPerSample];
+            float[] samples = new float[CHUNK_FRAMES * format.channels()];
+
+            try {
+                while (!closeRequested) {
+                    int read = line.read(bytes, 0, bytes.length);  // blocks until a chunk is recorded
+                    if (read <= 0) continue;
+                    int n = PcmDecoder.decode(bytes, read, format.bitsPerSample(), samples);
+                    sink.consume(samples, 0, n - n % format.channels());
+                }
             } catch (Exception e) {
                 onError.accept(e);
             } finally {

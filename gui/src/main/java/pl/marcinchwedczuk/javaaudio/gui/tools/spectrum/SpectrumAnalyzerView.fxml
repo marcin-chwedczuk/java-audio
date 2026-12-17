@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import pl.marcinchwedczuk.javaaudio.gui.components.DeviceSelector?>
+<?import pl.marcinchwedczuk.javaaudio.gui.tools.spectrum.Spectrogram?>
+
+<!-- Controller is created via a controller factory in SpectrumAnalyzerView.load(). -->
+<BorderPane styleClass="spectrum-analyzer" stylesheets="@SpectrumAnalyzerView.css"
+            prefWidth="900" prefHeight="620"
+            xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/"
+            fx:controller="pl.marcinchwedczuk.javaaudio.gui.tools.spectrum.SpectrumAnalyzerView">
+    <top>
+        <VBox styleClass="settings">
+            <GridPane styleClass="device-row">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints/>
+                </columnConstraints>
+                <Label text="Input:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <DeviceSelector fx:id="inputDevice" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Button fx:id="startButton" styleClass="start-button" defaultButton="true"
+                        onAction="#toggleRunning" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            </GridPane>
+            <FlowPane styleClass="options">
+                <HBox styleClass="option">
+                    <Label text="FFT size:"/>
+                    <ComboBox fx:id="fftSize"/>
+                </HBox>
+                <HBox styleClass="option">
+                    <Label text="Frequency axis:"/>
+                    <ComboBox fx:id="scale"/>
+                </HBox>
+                <HBox styleClass="option">
+                    <Label text="Colors:"/>
+                    <ComboBox fx:id="colorMap"/>
+                </HBox>
+                <HBox styleClass="option">
+                    <Label text="Speed:"/>
+                    <ComboBox fx:id="speed"/>
+                </HBox>
+            </FlowPane>
+            <FlowPane styleClass="options">
+                <HBox styleClass="option">
+                    <Label text="Floor:"/>
+                    <Slider fx:id="floorDb" prefWidth="150"/>
+                    <Label fx:id="floorDbText" styleClass="value"/>
+                </HBox>
+                <HBox styleClass="option">
+                    <Label text="Ceiling:"/>
+                    <Slider fx:id="ceilingDb" prefWidth="150"/>
+                    <Label fx:id="ceilingDbText" styleClass="value"/>
+                </HBox>
+                <HBox styleClass="option">
+                    <ToggleButton fx:id="pauseButton" text="Pause"/>
+                    <Button text="Clear" onAction="#clear"/>
+                </HBox>
+            </FlowPane>
+        </VBox>
+    </top>
+    <center>
+        <Spectrogram fx:id="spectrogram"/>
+    </center>
+    <bottom>
+        <VBox styleClass="status">
+            <Label fx:id="hint" styleClass="hint" wrapText="true"/>
+            <Label fx:id="error" styleClass="error" wrapText="true"/>
+            <HBox styleClass="status-row">
+                <Label fx:id="peak" styleClass="peak"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="info" styleClass="info"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

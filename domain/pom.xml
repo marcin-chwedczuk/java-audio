@@ -21,6 +21,7 @@
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.wave=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.audio=ALL-UNNAMED
             --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.hearing=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.spectrum=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>
 
@@ -29,6 +30,11 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

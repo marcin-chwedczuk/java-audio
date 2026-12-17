@@ -24,6 +24,12 @@
   headphones and volume setting, not a medical test. For tones above 20 kHz, set the output device to
   96 kHz in Audio MIDI Setup.
 
+* **Spectrum Analyzer** - live spectrogram of an input (microphone, line-in): time left to right,
+  frequency bottom to top (logarithmic or linear), level as color (classic SDR, inferno, viridis, grayscale).
+  Adjustable FFT size (frequency vs. time resolution), dB range and speed; mouse readout of frequency,
+  level and time; strongest frequency shown live. Recording starts only after clicking Start
+  (macOS asks for microphone permission the first time).
+
 ### Application structure
 The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
 opens the tool in a new, independent window; the same tool can be opened many times.

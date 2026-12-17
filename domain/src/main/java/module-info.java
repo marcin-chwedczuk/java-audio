@@ -4,5 +4,6 @@ module pl.marcinchwedczuk.javaaudio.domain {
 
     exports pl.marcinchwedczuk.javaaudio.domain.audio;
     exports pl.marcinchwedczuk.javaaudio.domain.hearing;
+    exports pl.marcinchwedczuk.javaaudio.domain.spectrum;
     exports pl.marcinchwedczuk.javaaudio.domain.wave;
 }
