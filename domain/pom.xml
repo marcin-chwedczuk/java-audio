@@ -18,7 +18,7 @@
     <properties>
         <extra-jvm-options-when-running-tests>
             <!-- Needed to make module code accessible outside module e.g. in unit tests. -->
-            --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain=ALL-UNNAMED
+            --add-opens pl.marcinchwedczuk.javaaudio.domain/pl.marcinchwedczuk.javaaudio.domain.wave=ALL-UNNAMED
         </extra-jvm-options-when-running-tests>
     </properties>
 
