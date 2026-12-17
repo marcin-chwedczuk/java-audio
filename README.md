@@ -13,6 +13,18 @@
 * TestFX used for integration testing
 * Example GitHub action that builds the project and runs integration tests in headless mode
 
+### Application structure
+The main window (`launcher`) shows a grid of tool icons. Double-click (or select and press Enter)
+opens the tool in a new, independent window; the same tool can be opened many times.
+Closing the main window closes all tool windows.
+
+To add a new tool:
+1. Copy `gui/.../gui/tools/example` to a new package, e.g. `tools/tonegen`.
+2. Rename the View, ViewModel, FXML and the `*Tool` class with its `DESCRIPTOR` (unique `id`, name, description, 64x64 PNG icon).
+3. Add the `DESCRIPTOR` to the `ToolRegistry` in `App.java`.
+4. Add `opens ... to javafx.fxml` (and `exports`) for the new package in `module-info.java`,
+   and an `--add-opens` line in `gui/pom.xml` for tests.
+
 ### How to run application
 ```
 ./mvnw javafx:run -pl gui

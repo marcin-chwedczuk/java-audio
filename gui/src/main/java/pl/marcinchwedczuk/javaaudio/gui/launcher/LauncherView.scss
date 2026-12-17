@@ -1,0 +1,54 @@
+@import 'pl/marcinchwedczuk/javaaudio/gui/Base';
+
+.launcher {
+    .tool-area,
+    .tool-area > .viewport,
+    .tiles {
+        -fx-background-color: white;
+    }
+
+    .tool-area {
+        -fx-background-insets: 0;
+        -fx-padding: 0;
+    }
+
+    .tiles {
+        -fx-padding: 12px;
+        -fx-hgap: 8px;
+        -fx-vgap: 8px;
+        -fx-pref-tile-width: 88px;
+        -fx-tile-alignment: top-center;
+        -fx-alignment: top-left;
+    }
+
+    .tool-icon {
+        -fx-alignment: top-center;
+        -fx-spacing: 4px;
+        -fx-padding: 4px;
+        -fx-cursor: hand;
+
+        .tool-name {
+            -fx-text-alignment: center;
+            -fx-alignment: center;
+            -fx-padding: 1px 3px;
+        }
+    }
+
+    // Same approach as Modena's selected list cells: -fx-background drives
+    // both the fill and the (contrast-computed) text colour.
+    .tool-icon:selected .tool-name {
+        -fx-background: -fx-selection-bar-non-focused;
+        -fx-background-color: -fx-background;
+        -fx-background-radius: 2px;
+        -fx-text-fill: -fx-text-background-color;
+    }
+
+    .tiles:focused .tool-icon:selected .tool-name {
+        -fx-background: -fx-selection-bar;
+    }
+
+    .status-bar {
+        -fx-padding: 3px 8px;
+        -fx-border-color: derive(-fx-base, -15%) transparent transparent transparent;
+    }
+}

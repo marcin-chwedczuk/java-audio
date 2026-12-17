@@ -206,7 +206,7 @@
                         </goals>
                         <configuration>
                             <trimStackTrace>false</trimStackTrace>
-                            <skipTests>${skip.integration.tests}</skipTests>
+                            <skipITs>${skip.integration.tests}</skipITs>
                             <includes>
                                 <include>**/*IT</include>
                             </includes>

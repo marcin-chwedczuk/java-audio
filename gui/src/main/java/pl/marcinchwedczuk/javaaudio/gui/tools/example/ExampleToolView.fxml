@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="16" prefWidth="280" prefHeight="140"
+      xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/"
+      fx:controller="pl.marcinchwedczuk.javaaudio.gui.tools.example.ExampleToolView">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+    <Label fx:id="messageLabel"/>
+    <Button fx:id="okButton" text="OK" defaultButton="true" prefWidth="80"/>
+</VBox>
